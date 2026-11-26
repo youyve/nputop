@@ -78,6 +78,16 @@ local PIDs. Signal confirmation rechecks identity, permission and freshness;
 duplicate rows for one process receive one signal. Tree operations target only
 explicit selections, not an entire subtree. `--readonly` blocks all signals.
 
+When DCMI reports ordinary container mode, the dashboard can fill in USER,
+%CPU, %MEM, TIME, and COMMAND from a procfs view in the same PID namespace.
+When DCMI reports host PIDs and the container has a procfs mount from the
+initial PID namespace, the dashboard checks `NSpid` and the target PID namespace
+before attaching process details. If DCMI reports container PIDs to an observer
+sharing the host PID namespace, targets with multiple `NSpid` values remain
+unverified. Unverified rows show placeholders and a reason. `--diagnose`
+summarizes process identity outcomes.
+In an isolated PID namespace these process rows are read-only.
+
 Environment contents are read only on page entry or manual refresh and excluded
 from normal snapshots and diagnostic exports. Host inspection uses a separate
 bounded worker so it cannot block NPU collection.

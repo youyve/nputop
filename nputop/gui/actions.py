@@ -245,9 +245,12 @@ class Actions:
                         ),
                     )
                 elif targets:
-                    self.notice = (
-                        'Cannot signal: process identity/namespace is unverified or inaccessible.'
-                    )
+                    if all(p.get('host_state') == 'ok' for p in targets):
+                        self.notice = 'Sending signals requires the initial PID namespace.'
+                    else:
+                        self.notice = (
+                            'Cannot signal: process identity/namespace is unverified or inaccessible.'
+                        )
         elif key in (ord('r'), ord('R'), 18, curses.KEY_F5):
             if self.view == 'main':
                 sampler.refresh()

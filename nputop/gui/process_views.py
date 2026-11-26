@@ -60,6 +60,12 @@ class ProcessViews:
         if not target.get('created') or not target.get('pid_namespace'):
             self.notice = 'Process identity/namespace is unverified; host inspection unavailable.'
             return
+        if (
+            target.get('pid_source') in ('dcmi-container', 'host-procfs')
+            and not target.get('signal_allowed')
+        ):
+            self.notice = 'Process details require the initial PID namespace.'
+            return
         self.view = view
         self.view_target = dict(target)
         self.view_generation += 1
