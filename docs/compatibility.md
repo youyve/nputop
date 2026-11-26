@@ -86,7 +86,12 @@ before attaching process details. If DCMI reports container PIDs to an observer
 sharing the host PID namespace, targets with multiple `NSpid` values remain
 unverified. Unverified rows show placeholders and a reason. `--diagnose`
 summarizes process identity outcomes.
-In an isolated PID namespace these process rows are read-only.
+
+The dashboard can signal verified NPU processes in the same PID namespace.
+Confirmation rechecks the latest sample, the PID namespace, the container PID,
+and the process start time. When supported, signals are sent through a pidfd.
+Older kernels use the numeric container PID after the final identity check,
+leaving a PID-reuse race between that check and signal delivery.
 
 Environment contents are read only on page entry or manual refresh and excluded
 from normal snapshots and diagnostic exports. Host inspection uses a separate

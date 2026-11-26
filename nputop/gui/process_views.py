@@ -6,7 +6,7 @@ from __future__ import annotations
 from collections import defaultdict, deque
 
 from nputop.api.inspection import identity
-from nputop.api.monitor import clean, numeric
+from nputop.api.monitor import CONTAINER_PID_SCOPES, clean, host_pid_namespace, numeric
 from nputop.gui.library.widestring import WideString
 
 
@@ -61,8 +61,8 @@ class ProcessViews:
             self.notice = 'Process identity/namespace is unverified; host inspection unavailable.'
             return
         if (
-            target.get('pid_source') in ('dcmi-container', 'host-procfs')
-            and not target.get('signal_allowed')
+            target.get('pid_source') in CONTAINER_PID_SCOPES
+            and target['pid_namespace'] != host_pid_namespace()
         ):
             self.notice = 'Process details require the initial PID namespace.'
             return
